@@ -1,5 +1,5 @@
 # Dashboard Logistica — Salumificio Leone s.r.l.
-**Dashboard online:** [https://alessiaa28.github.io/pw-23/](https://alessiaa28.github.io/pw-23/)
+**Dashboard online:** [https://alessiaa28.github.io/SalumificioLeone/](https://alessiaa28.github.io/SalumificioLeone/)
 
 Sviluppo di un codice in Python per la pianificazione e il confronto economico dei percorsi di consegna di un'impresa agroalimentare del territorio piacentino (distribuzione di salumi DOP a temperatura controllata ATP 0–4 °C).
 
