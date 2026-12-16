@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <!-- Preconnessione e caricamento font "Inter" -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">                                                          
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard logistica - SALUMIFICIO LEONE S.R.L.</title>
+        <link rel="stylesheet" href="style.css">             <!--collegamento al file css-->
+        <link rel="icon" type="image/png" href="favicon.png">
+    </head>
+    <body>
+    <!-- Intestazione azienda -->
+    <header class="intestazione">
+        <img src="logo.jpg" alt="Logo Salumificio Leone" class="logo">
+        <div class="intestazione-testo">
+            <h1 id="ragione-sociale">Caricamento...</h1>   <!-- Titolo dinamico -->
+            <p id="sottotitolo"></p>
+            <button type="button" id="btn-azienda" class="btn-azienda">L'Azienda e i dati</button>
+        </div>
+    </header>
+
+   <main class="main-content">
+        <!-- Colonna sinistra: Pannello slider costi/tempi e pulsante reset-->
+        <aside class="sidebar">
+            <h3>Parametri simulazione</h3>
+
+            <!-- Slider per cambiare costi e tempi degli scenari -->
+            <div class="slider-container">
+                <label for="slider-autista">
+                    Costo autista: <strong id="costoAutista">20.00</strong> €/h
+                </label>
+                <input type="range" id="slider-autista" min="10" max="40" value="20" step="1">
+            </div>
+            <div class="slider-container">
+                <label for="slider-costo-fisso-grande">
+                    Costo fisso di un mezzo grande: <strong id="costoFissoGrande">110.00</strong> €
+                </label>
+                <input type="range" id="slider-costo-fisso-grande" min="50" max="150" value="110" step="5">
+            </div>    
+            <div class="slider-container">
+                <label for="slider-costo-fisso-piccolo">
+                    Costo fisso di un mezzo piccolo: <strong id="costoFissoPiccolo">60.00</strong> €
+                </label>
+                <input type="range" id="slider-costo-fisso-piccolo" min="30" max="120" value="60" step="5">
+            </div>
+            <div class="slider-container">
+                <label for="slider-costo-km-grande">
+                    Costo al km di un mezzo grande: <strong id="costoKmGrande">0.60</strong> €
+                </label>
+                <input type="range" id="slider-costo-km-grande" min="0.30" max="1" value="0.60" step="0.05">
+            </div>    
+            <div class="slider-container">
+                <label for="slider-costo-km-piccolo">
+                    Costo al km di un mezzo piccolo: <strong id="costoKmPiccolo">0.30</strong> €
+                </label>
+                <input type="range" id="slider-costo-km-piccolo" min="0.10" max="0.80" value="0.30" step="0.05">
+            </div>
+            <div class="slider-container">
+                <label for="slider-traffico">
+                    Traffico/rallentamenti: +<strong id="traffico">0</strong>% 
+                </label>
+                <input type="range" id="slider-traffico" min="0" max="50" value="0" step="5">
+            </div>
+            <button type="button" id="btn-reset" class="btn-reset">Ripristina valori base</button>       <!-- Pulsante reset dati -->
+        </aside>
+
+        <!-- Colonna destra: risultati, card scenari, grafici e mappe -->
+        <div class="contenuto-destra">
+            <!-- Frase di confronto rapido tra spesa e tempi di consegna -->
+            <section class="risultato-confronto" id="confronto"></section>
+
+            <!-- Griglia a 2 colonne per confrontare i due scenari -->
+            <section class="griglia">
+                <!-- Scenario 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Scenario 1: Mezzo grande</h2>
+                        <span class="badge-blu">1 Mezzo (1000 kg)</span>
+                    </div>
+                    <div class="prezzo" id="s1-costo">-- €</div>
+                    <ul class="indici" id="s1-dettagli"></ul>
+                    <div class="percorso" id="s1-percorso"></div>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Scenario 2: Due mezzi piccoli</h2>
+                        <span class="badge-verde">2 Mezzi (2 × 550 kg)</span>
+                    </div>
+                    <div class="prezzo" id="s2-costo">-- €</div>
+                    <ul class="indici" id="s2-dettagli"></ul>
+                    <div class="percorso" id="s2-percorso"></div>
+                </div>
+            </section>
+
+            <!-- Grafici SVG -->
+            <section class="grafici">
+                    <div class="card-grafico">
+                        <h3>Composizione costi</h3>
+                        <div class="box-grafico" id="box-costi">
+                        </div>
+                    </div>
+                    <div class="card-grafico">
+                        <div class="intestazione-grafico">
+                            <h3>Andamento al variare di:</h3>
+                            <!-- Selettore parametro per grafico -->
+                            <select id="parametro-grafico" aria-label="Parametro da analizzare">
+                                <option value="autista">Costo autista (€/h)</option>
+                                <option value="fissoGrande">Fisso mezzo grande (€)</option>
+                                <option value="fissoPiccolo">Fisso mezzo piccolo (€)</option>
+                                <option value="kmGrande">Costo/km grande (€/km)</option>
+                                <option value="kmPiccolo">Costo/km piccolo (€/km)</option>
+                                <option value="traffico">Traffico (%)</option>
+                            </select>
+                        </div>
+                        <div class="box-grafico" id="box-linee">
+                        </div>
+                    </div>
+            </section>
+
+            <!-- Grafi dei percorsi ottimi su mappa (generati da Python con NetworkX/Matplotlib) -->
+            <section class="grafici">
+                <div class="card-grafico">
+                    <h3>Grafo percorso — Scenario 1</h3>
+                    <div class="box-grafo" id="grafo-s1"></div>
+                </div>
+                <div class="card-grafico">
+                    <h3>Grafo percorsi — Scenario 2</h3>
+                    <div class="box-grafo" id="grafo-s2"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Finestra modale con dati azienda e clienti -->
+    <dialog id="modale-azienda" class="modale">
+        <div class="modale-intestazione">
+            <h2>Salumificio Leone s.r.l. - L'Azienda e i dati</h2>
+            <button type="button" id="btn-chiudi" class="btn-chiudi" aria-label="Chiudi">X</button>
+        </div>
+        <div class="modale-contenuto">
+            <section class="modale-presentazione">
+                <h3>L'Azienda</h3>
+                <p>Il Salumificio Leone s.r.l. si occupa di distribuzione dei salumi DOP del territorio piacentino. 
+                    La sede aziendale è presso il polo logistico Le Mose di Piacenza, da cui partono le consegne con mezzi refrigerati ATP (0-4 °C).
+                    <br>In questa dashboard è possibile confrontare due modalità di consegna - singolo mezzo della portata di 1000 kg o due mezzi  della portata di 550 kg ciascuno - 
+                    ricercando un bilanciamento dal punto di vista economico e del mantenimento della catena del freddo, riducendo il tempo complessivo di trasporto della merce e 
+                    lo sbalzo termico derivante dalle aperture dei portelloni nelle fasi di scarico presso la clientela.</p>
+            </section>
+            <section class="modale-ordini">
+                <h3>Ordini giornalieri</h3>
+                <div class="tabella">
+                    <table class="tabella-dati">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Kg ordinati</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabella-clienti">
+                            <!-- Dati provenienti da risultati.js in righe generate dinamicamente da app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="modale-parametri">
+                <h3>Flotta e parametri base</h3>
+                <ul id="info-flotta"> <!-- Dati provenienti da DATI_PROGETTO.parametri -->                
+                </ul>
+            </section>
+        </div>
+    </dialog>
+
+    <!-- Caricamento script: risultati.js importa i dati da Python e app.js gestisce dinamicamente la dashboard -->    
+    <script src="risultati.js"></script>
+    <script src="app.js"></script>
+    </body>
+</html>
