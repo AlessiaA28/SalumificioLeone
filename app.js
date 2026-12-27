@@ -1,6 +1,5 @@
 // 1. INIZIALIZZAZIONE E CONTENUTI STATICI (DA risultati.js)
 
-
 // Popola l'intestazione aziendale con i dati esportati da Python
 document.getElementById("ragione-sociale").textContent = DATI_PROGETTO.azienda.ragioneSociale;
 document.getElementById("sottotitolo").innerHTML =
@@ -471,31 +470,34 @@ sliderTraffico.addEventListener("input", function() {
     aggiornaDashboard();
 });
 
-// Riporta tutti gli slider ai valori iniziali 
-btnReset.addEventListener("click", function() {
-    sliderAutista.value = sliderAutista.defaultValue;
-    costoAutista.textContent = Number(sliderAutista.value).toFixed(2);
+// Sincronizza slider ed etichette con i valori base esportati da Python (risultati.js)
+function impostaValoriBase() {
+  sliderAutista.value = p.CostoAutistaOra;
+  costoAutista.textContent = Number(p.CostoAutistaOra).toFixed(2);
 
-    sliderCostoFissoGrande.value = sliderCostoFissoGrande.defaultValue;
-    costoFissoGrande.textContent = Number(sliderCostoFissoGrande.value).toFixed(2);
+  sliderCostoFissoGrande.value = p.CostoFissoGrande;
+  costoFissoGrande.textContent = Number(p.CostoFissoGrande).toFixed(2);
 
-    sliderCostoFissoPiccolo.value = sliderCostoFissoPiccolo.defaultValue;
-    costoFissoPiccolo.textContent = Number(sliderCostoFissoPiccolo.value).toFixed(2);
+  sliderCostoFissoPiccolo.value = p.CostoFissoPiccolo;
+  costoFissoPiccolo.textContent = Number(p.CostoFissoPiccolo).toFixed(2);
 
-    sliderCostoKmGrande.value = sliderCostoKmGrande.defaultValue;
-    costoKmGrande.textContent = Number(sliderCostoKmGrande.value).toFixed(2);
+  sliderCostoKmGrande.value = p.CostoKmGrande;
+  costoKmGrande.textContent = Number(p.CostoKmGrande).toFixed(2);
 
-    sliderCostoKmPiccolo.value = sliderCostoKmPiccolo.defaultValue;
-    costoKmPiccolo.textContent = Number(sliderCostoKmPiccolo.value).toFixed(2);
+  sliderCostoKmPiccolo.value = p.CostoKmPiccolo;
+  costoKmPiccolo.textContent = Number(p.CostoKmPiccolo).toFixed(2);
 
-    sliderTraffico.value = sliderTraffico.defaultValue;
-    traffico.textContent = sliderTraffico.value;
+  sliderTraffico.value = 0;
+  traffico.textContent = 0;
 
-    aggiornaDashboard();
-});
+  aggiornaDashboard();
+}
 
-// Ridisegna il grafico a linee quando cambia il parametro selezionato nella tendina
+// Riporta tutti gli slider ai valori iniziali da risultati.js
+btnReset.addEventListener("click", impostaValoriBase);
+
+// Ridisegna il grafico a linee quando cambia il parametro selezionato negli slider
 selectParametro.addEventListener("change", disegnaGraficoLinee);
 
-// Avvia il primo calcolo appena si carica la pagina
-aggiornaDashboard();
+// Avvia la dashboard allineando subito gli slider a risultati.js
+impostaValoriBase();
