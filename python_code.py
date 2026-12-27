@@ -101,7 +101,7 @@ ParametriBase={
     "CostoFissoGrande":110,     # costo fisso mezzo grande
     "CostoKmGrande":0.60,       # costo/km mezzo grande
     "CostoFissoPiccolo":60,     # costo fisso mezzo piccolo
-    "CostoKmPiccolo":0.30,      # costo/km mezzo piccolo
+    "CostoKmPiccolo":0.40,      # costo/km mezzo piccolo
     "CostoAutistaOra":20.0,     # costo autista/h
 }    
 
