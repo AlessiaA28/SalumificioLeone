@@ -62,7 +62,7 @@ const DATI_PROGETTO={
     "CostoFissoGrande": 110,
     "CostoKmGrande": 0.6,
     "CostoFissoPiccolo": 60,
-    "CostoKmPiccolo": 0.3,
+    "CostoKmPiccolo": 0.4,
     "CostoAutistaOra": 20.0
   },
   "scenario1": {
@@ -141,12 +141,12 @@ const DATI_PROGETTO={
   },
   "scenario2": {
     "Valutazione": [
-      293.2,
+      314.6,
       129
     ],
     "Tratta1": {
       "Valutazione": [
-        156.67,
+        169.67,
         128
       ],
       "Tratta": {
@@ -189,14 +189,14 @@ const DATI_PROGETTO={
       },
       "Costi": {
         "Costo fisso mezzi": 60,
-        "Costo km": 39.0,
+        "Costo km": 52.0,
         "Costo autista": 57.67,
-        "Costo totale viaggio": 156.67
+        "Costo totale viaggio": 169.67
       }
     },
     "Tratta2": {
       "Valutazione": [
-        136.53,
+        144.93,
         129
       ],
       "Tratta": {
@@ -247,16 +247,16 @@ const DATI_PROGETTO={
       },
       "Costi": {
         "Costo fisso mezzi": 60,
-        "Costo km": 25.2,
+        "Costo km": 33.6,
         "Costo autista": 51.33,
-        "Costo totale viaggio": 136.53
+        "Costo totale viaggio": 144.93
       }
     },
     "Costi": {
       "Costo fisso mezzi": 120,
-      "Costo km": 64.2,
+      "Costo km": 85.6,
       "Costo autista": 109.0,
-      "Costo totale viaggio": 293.2
+      "Costo totale viaggio": 314.6
     }
   }
 };
