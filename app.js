@@ -496,7 +496,7 @@ function impostaValoriBase() {
 // Riporta tutti gli slider ai valori iniziali da risultati.js
 btnReset.addEventListener("click", impostaValoriBase);
 
-// Ridisegna il grafico a linee quando cambia il parametro selezionato negli slider
+// Ridisegna il grafico a linee quando cambia il parametro selezionato nella tendina
 selectParametro.addEventListener("change", disegnaGraficoLinee);
 
 // Avvia la dashboard allineando subito gli slider a risultati.js
