@@ -19,7 +19,6 @@ Azienda = {
     ],
     "catenaFreddo":"Trasporto con furgoni ATP (0-4 °C) per salumi interi o porzionati, confezionati sottovuoto",
     "oraPartenza":"07:00",
-    "minutiScarico":20,
 }
 
 # Dati sede centrale e i 5 clienti entro la provincia di Piacenza

@@ -1,5 +1,6 @@
 // 1. INIZIALIZZAZIONE E CONTENUTI STATICI (DA risultati.js)
 
+
 // Popola l'intestazione aziendale con i dati esportati da Python
 document.getElementById("ragione-sociale").textContent = DATI_PROGETTO.azienda.ragioneSociale;
 document.getElementById("sottotitolo").innerHTML =
