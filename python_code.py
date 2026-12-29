@@ -226,28 +226,6 @@ def dividi_clienti_due_mezzi (parametri = ParametriBase):
                 }
     return migliorePercorso
 
-
-# Una volta ottenuti due gruppi di clienti validi, questa funzione calcola il giro migliore per ciascun gruppo considerando tutte le permutazioni possibili dei clienti
-def calcola_percorsi_due_mezzi(gruppo,parametri = ParametriBase):
-    migliorePercorso = None
-    for perm in itertools.permutations(gruppo):                                                           # Genera tutte le permutazioni possibili dei clienti del gruppo passato come argomento
-        Tratta = valutazione_viaggio(perm, parametri["MinutiSosta"])                                      # Valuta il percorso generato
-        costi = calcolo_costi(                                                                            # Calcola i costi del percorso per il singolo mezzo considerando i km totali, i minuti totali e il numero di mezzi utilizzati
-            Tratta["Km totali"],
-            Tratta["Minuti totali compreso soste"],
-            1,
-            parametri["CostoFissoPiccolo"],
-            parametri["CostoKmPiccolo"],
-            parametri["CostoAutistaOra"])                       
-        valutazione = (costi["Costo totale viaggio"], Tratta["Minuti totali fino all'ultima consegna"])   # Crea una tupla con il costo totale del viaggio e la valutazione del percorso
-        if migliorePercorso is None or valutazione < migliorePercorso["Valutazione"]:                     # Confronta il percorso di un singolo mezzo con il miglior percorso trovato finora
-            migliorePercorso = {
-                "Valutazione": valutazione,
-                "Tratta": Tratta,
-                "Costi": costi
-            }
-    return migliorePercorso
-
 # Costruisce il grafo completo non orientato del problema (Sede + 5 clienti)
 def crea_grafo_base():
     G = nx.Graph()                                                  # Crea grafo vuoto non orientato
@@ -382,14 +360,12 @@ risultato2 = dividi_clienti_due_mezzi()                          # Calcola il pe
 esporta_risultati_json(risultato1, risultato2, "risultati.js")
 print("Risultati esportati in formato JSON nel file 'risultati.js'.")
 
-risultato1 = calcola_percorso_mezzo(Clienti, "Grande")
 if risultato1 is None:
     print("Scenario 1 non fattibile: carico superiore alla portata del mezzo grande.\n")
 else:
     print("Tratta mezzo unico:", risultato1["Tratta"]["Sequenza"])
     print("Costo totale 1 mezzo:", risultato1["Costi"]["Costo totale viaggio"], "€", end="\n\n")
 
-risultato2 = dividi_clienti_due_mezzi()
 if risultato2 is None:
     print("Scenario 2 non fattibile: impossibile suddividere il carico sui due mezzi piccoli.")
 else:
